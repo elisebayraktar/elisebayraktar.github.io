@@ -22,24 +22,22 @@ const sectionContent: Record<SectionSlug, typeof AboutMe> = {
   <div class="page">
     <Header />
     <main>
-      {
-        sections.map(({ slug, title }, index) => {
-          const Content = sectionContent[slug]
-          return (
-            <section class:list={['section', { alt: index % 2 !== 0 }]} id={slug}>
-              <div class="container">
-                {slug !== 'about-me' && (
-                  <>
-                    <h2>{title}</h2>
-                    <Separator />
-                  </>
-                )}
-                <Content />
-              </div>
-            </section>
-          )
-        })
-      }
+      {sections.map(({ slug, title }, index) => {
+        const Content = sectionContent[slug]
+        return (
+          <section class:list={['section', { alt: index % 2 !== 0 }]} id={slug}>
+            <div class="container">
+              {slug !== 'about-me' && (
+                <>
+                  <h2>{title}</h2>
+                  <Separator />
+                </>
+              )}
+              <Content />
+            </div>
+          </section>
+        )
+      })}
     </main>
   </div>
 </Layout>

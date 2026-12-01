@@ -19,17 +19,15 @@ const icons: Record<IconName, typeof Book> = {
 <header>
   <nav>
     <img alt="LPSM - Laboratoire de Probabilités, Statistiques et Modélisation" decoding="async" height="101" src="/images/lpsm.webp" width="200" />
-    {
-      sections.map(({ iconName, slug, title }) => {
-        const Icon = icons[iconName]
-        return (
-          <a href={`#${slug}`}>
-            <Icon />
-            {title}
-          </a>
-        )
-      })
-    }
+    {sections.map(({ iconName, slug, title }) => {
+      const Icon = icons[iconName]
+      return (
+        <a href={`#${slug}`}>
+          <Icon />
+          {title}
+        </a>
+      )
+    })}
   </nav>
   <ThemeToggle />
 </header>

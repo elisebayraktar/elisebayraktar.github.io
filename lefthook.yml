@@ -3,7 +3,7 @@ pre-commit:
   commands:
     format:
       glob: '*.{ts,tsx,js,mjs,cjs,astro,css,json,md,yaml,yml}'
-      run: pnpm prettier --write {staged_files}
+      run: pnpm oxfmt --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
     check:
       glob: '*.{ts,tsx,mjs,cjs,astro}'
