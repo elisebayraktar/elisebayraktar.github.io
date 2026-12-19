@@ -7,5 +7,5 @@ pre-commit:
       stage_fixed: true
     check:
       glob: '*.{ts,tsx,mjs,cjs,astro}'
-      run: pnpm check {staged_files}
+      run: pnpm check
       stage_fixed: true
