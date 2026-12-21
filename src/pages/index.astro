@@ -5,7 +5,6 @@ import Education from '@/components/sections/education.astro'
 import Publications from '@/components/sections/publications.astro'
 import Talks from '@/components/sections/talks.astro'
 import Teachings from '@/components/sections/teachings.astro'
-import Separator from '@/components/ui/separator.astro'
 import Layout from '@/layouts/layout.astro'
 import { sections, type SectionSlug } from '@/lib/constants'
 
@@ -19,89 +18,99 @@ const sectionContent: Record<SectionSlug, typeof AboutMe> = {
 ---
 
 <Layout>
-  <div class="page">
-    <Header />
-    <main>
-      {sections.map(({ slug, title }, index) => {
-        const Content = sectionContent[slug]
-        return (
-          <section class:list={['section', { alt: index % 2 !== 0 }]} id={slug}>
-            <div class="container">
-              {slug !== 'about-me' && (
-                <>
-                  <h2>{title}</h2>
-                  <Separator />
-                </>
-              )}
-              <Content />
-            </div>
-          </section>
-        )
-      })}
-    </main>
-  </div>
+  <a class="skip" href="#main">
+    Skip to content
+  </a>
+  <Header />
+  <main class="container" id="main">
+    {sections.map(({ slug, title }) => {
+      const Content = sectionContent[slug]
+      return (
+        <section class:list={{ columns: slug !== 'about-me' }} id={slug}>
+          {slug !== 'about-me' && <h2>{title}</h2>}
+          <Content />
+        </section>
+      )
+    })}
+  </main>
+  <footer class="container">
+    <span>Elise Bayraktar</span>
+    <a href="#about-me">Back to top ↑</a>
+  </footer>
 </Layout>
 
 <style>
-  .page {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  .skip {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 3;
+    background: var(--background);
+    padding: 12px;
+    transform: translateY(-150%);
   }
-  main {
-    display: flex;
-    width: 100%;
-    flex-direction: column;
-    align-items: center;
-    padding-top: 2rem;
+
+  .skip:focus {
+    transform: none;
   }
-  .section {
-    display: flex;
-    width: 100%;
-    flex-direction: column;
-    align-items: center;
-    scroll-margin-top: 5rem;
-    border-bottom: 1px solid var(--border);
-    background-color: var(--background);
-    padding-block: 5rem;
+
+  section.columns {
+    padding-block: 28px;
   }
-  .section.alt {
-    background-color: var(--card);
+
+  section.columns + section.columns {
+    border-top: 1px solid var(--line);
   }
-  .container {
-    width: 100%;
-    padding-inline: 2rem;
-  }
+
   h2 {
-    font-size: 2.25rem;
-    line-height: 2.5rem;
-    font-weight: 800;
-    text-transform: uppercase;
+    font-size: 1.5rem;
+    line-height: 1.25;
   }
-  @media (min-width: 640px) {
-    .container {
-      max-width: 640px;
+
+  h2::after {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 2px;
+    margin-top: 8px;
+    background: var(--primary);
+    opacity: 0.6;
+  }
+
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--rule);
+    padding: 18px 0 24px;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  @media (min-width: 961px) {
+    h2 {
+      position: sticky;
+      top: calc(var(--header) + 24px);
+      align-self: start;
     }
   }
-  @media (min-width: 768px) {
-    .container {
-      max-width: 768px;
-      padding-inline: 5rem;
+
+  @media (max-width: 960px) {
+    h2 {
+      margin-bottom: 12px;
+    }
+    section.columns {
+      padding-block: 24px;
     }
   }
-  @media (min-width: 1024px) {
-    .container {
-      max-width: 1024px;
+
+  @media (max-width: 740px) {
+    h2 {
+      font-size: 1.375rem;
+      margin-bottom: 10px;
     }
-  }
-  @media (min-width: 1280px) {
-    .container {
-      max-width: 1280px;
-    }
-  }
-  @media (min-width: 1536px) {
-    .container {
-      max-width: 1536px;
+    section.columns {
+      padding-block: 20px;
     }
   }
 </style>

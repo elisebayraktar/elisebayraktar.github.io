@@ -1,16 +1,9 @@
-export type IconName = 'Book' | 'GraduationCap' | 'Pencil' | 'Presentation' | 'User'
-export interface SectionMeta {
-  iconName: IconName
-  slug: SectionSlug
-  title: string
-}
+export const sections = [
+  { slug: 'about-me', title: 'About me' },
+  { slug: 'publications', title: 'Publications' },
+  { slug: 'talks', title: 'Talks' },
+  { slug: 'teaching', title: 'Teaching' },
+  { slug: 'education', title: 'Education' },
+] as const
 
-export type SectionSlug = 'about-me' | 'education' | 'publications' | 'talks' | 'teaching'
-
-export const sections: SectionMeta[] = [
-  { iconName: 'User', slug: 'about-me', title: 'About me' },
-  { iconName: 'Book', slug: 'publications', title: 'Publications' },
-  { iconName: 'Presentation', slug: 'talks', title: 'Talks' },
-  { iconName: 'Pencil', slug: 'teaching', title: 'Teaching' },
-  { iconName: 'GraduationCap', slug: 'education', title: 'Education' },
-]
+export type SectionSlug = (typeof sections)[number]['slug']

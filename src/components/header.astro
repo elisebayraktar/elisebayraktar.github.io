@@ -1,88 +1,155 @@
 ---
-import Book from '@/components/icons/book.astro'
-import GraduationCap from '@/components/icons/graduation-cap.astro'
-import Pencil from '@/components/icons/pencil.astro'
-import Presentation from '@/components/icons/presentation.astro'
-import User from '@/components/icons/user.astro'
 import ThemeToggle from '@/components/theme-toggle.astro'
-import { type IconName, sections } from '@/lib/constants'
-
-const icons: Record<IconName, typeof Book> = {
-  Book,
-  GraduationCap,
-  Pencil,
-  Presentation,
-  User,
-}
+import { sections } from '@/lib/constants'
 ---
 
 <header>
-  <nav>
-    <img alt="LPSM - Laboratoire de Probabilités, Statistiques et Modélisation" decoding="async" height="101" src="/images/lpsm.webp" width="200" />
-    {sections.map(({ iconName, slug, title }) => {
-      const Icon = icons[iconName]
-      return (
-        <a href={`#${slug}`}>
-          <Icon />
-          {title}
-        </a>
-      )
-    })}
-  </nav>
-  <ThemeToggle />
+  <div class="bar container">
+    <a href="https://www.lpsm.paris/" class="lab">
+      <img alt="LPSM - Laboratoire de Probabilités, Statistiques et Modélisation" decoding="async" height="101" src="/images/lpsm.webp" width="200" />
+    </a>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="navigation">
+      Menu
+      <svg width="19" height="19" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 7H18 M2 13H18" />
+      </svg>
+    </button>
+    <nav id="navigation" aria-label="Main">
+      {sections.map(({ slug, title }) => (
+        <a href={`#${slug}`}>{title}</a>
+      ))}
+    </nav>
+    <ThemeToggle />
+  </div>
 </header>
 
 <style>
   header {
     position: sticky;
     top: 0;
-    z-index: 50;
-    display: flex;
-    width: 100%;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
+    z-index: 2;
     background-color: var(--background);
-    padding: 0.5rem 1rem;
-    color: var(--foreground);
+  }
+  .bar {
+    position: relative;
+    height: var(--header);
+    display: grid;
+    grid-template-columns: var(--rail) 1fr auto;
+    align-items: center;
+    column-gap: var(--gutter);
+    border-bottom: 1px solid var(--line);
+  }
+  .lab,
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .lab {
+    margin-right: auto;
+  }
+  img {
+    width: 67px;
+  }
+  :global(.dark) img {
+    filter: brightness(1.85) saturate(0.68);
   }
   nav {
     display: flex;
-    height: 4rem;
-    align-items: center;
-    gap: 0.5rem;
+    gap: clamp(18px, 2.6vw, 33px);
   }
-  img {
-    height: 2.5rem;
-    width: auto;
-    flex-shrink: 0;
+  nav a,
+  button {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text);
   }
-  nav a {
+  nav a:hover,
+  nav a[aria-current] {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 8px;
+  }
+  button {
     display: none;
-    height: 2.25rem;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    border-radius: 0.375rem;
-    padding-inline: 0.75rem;
-    font-weight: 500;
-    white-space: nowrap;
-    transition: all 150ms;
   }
-  nav a:hover {
-    background-color: var(--accent);
-    color: var(--accent-foreground);
+
+  @media (max-width: 960px) {
+    .bar {
+      display: flex;
+      gap: 21px;
+    }
   }
-  nav a :global(svg) {
-    width: 1rem;
-    height: 1rem;
-  }
-  @media (min-width: 768px) {
+  @media (max-width: 740px) {
+    .bar {
+      gap: 12px;
+    }
+    img {
+      width: 55px;
+    }
+    button {
+      display: inline-flex;
+      gap: 8px;
+    }
+    button[aria-expanded='false'] + nav {
+      display: none;
+    }
     nav {
-      gap: 1rem;
+      position: absolute;
+      top: 100%;
+      inset-inline: 0;
+      display: grid;
+      gap: 0;
+      background: var(--background);
+      padding: 6px 0 14px;
+      border-bottom: 1px solid var(--rule);
+      max-height: calc(100dvh - var(--header));
+      overflow: auto;
     }
     nav a {
-      display: inline-flex;
+      padding: 14px 0;
     }
   }
 </style>
+
+<script>
+  const menu = document.querySelector<HTMLButtonElement>('#menu')!
+  const nav = document.querySelector<HTMLElement>('#navigation')!
+  menu.addEventListener('click', () => {
+    menu.ariaExpanded = String(menu.ariaExpanded !== 'true')
+  })
+  document.addEventListener('click', (event) => {
+    if (!menu.contains(event.target as Node)) menu.ariaExpanded = 'false'
+  })
+  document.addEventListener('focusin', (event) => {
+    if (event.target !== menu && !nav.contains(event.target as Node)) menu.ariaExpanded = 'false'
+  })
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.ariaExpanded === 'true') {
+      menu.ariaExpanded = 'false'
+      menu.focus()
+    }
+  })
+
+  const links = [...nav.querySelectorAll('a')]
+  const sections = links.map((link) => document.querySelector<HTMLElement>(link.hash)!)
+  const header = document.querySelector('header')!
+  function highlightSection() {
+    const top = header.offsetHeight
+    const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1
+    let index = sections.findLastIndex((section) => section.getBoundingClientRect().top <= top + 1)
+    if (bottom) {
+      const target = sections.findIndex((section) => section.matches(':target') && section.getBoundingClientRect().top >= top - 1)
+      index = target === -1 ? sections.length - 1 : target
+    }
+    links.forEach((link, i) => {
+      link.ariaCurrent = i === index ? 'location' : null
+    })
+  }
+
+  window.addEventListener('scroll', highlightSection)
+  window.addEventListener('resize', highlightSection)
+  window.addEventListener('hashchange', highlightSection)
+  highlightSection()
+</script>

@@ -1,115 +1,95 @@
 ---
 const teachings = [
   {
-    details: [
-      {
-        group: [{ level: 'M2 Ingénierie Mathématique', year: '2026-2026' }],
-        subject: 'Séries Chronologiques',
-      },
-      {
-        group: [{ level: 'L3 Science des données', year: '2025-2026' }],
-        subject: 'Probabilités 2',
-      },
-    ],
+    year: '2026-2026',
     university: 'Sorbonne Université',
+    courses: [{ subject: 'Séries Chronologiques', level: 'M2 Ingénierie Mathématique' }],
   },
   {
-    details: [
-      {
-        group: [{ level: 'L2 Économie et gestion', year: '2024-2025' }],
-        subject: 'Probabilités',
-      },
-      {
-        group: [{ level: 'L1 Économie et gestion', year: '2024-2025' }],
-        subject: 'Statistiques descriptives',
-      },
-      {
-        group: [
-          { level: 'L1 Maths-Info', year: '2023-2024' },
-          { level: 'L1 Maths-Info', year: '2022-2023' },
-        ],
-        subject: 'Suites et fonctions',
-      },
-      {
-        group: [
-          { level: 'L1 Maths-Info', year: '2023-2024' },
-          { level: 'L1 MIASHS', year: '2022-2023' },
-        ],
-        subject: 'Méthodologie des mathématiques',
-      },
-    ],
+    year: '2025-2026',
+    university: 'Sorbonne Université',
+    courses: [{ subject: 'Probabilités 2', level: 'L3 Science des données' }],
+  },
+  {
+    year: '2024-2025',
     university: 'Université Gustave Eiffel',
+    courses: [
+      { subject: 'Probabilités', level: 'L2 Économie et gestion' },
+      { subject: 'Statistiques descriptives', level: 'L1 Économie et gestion' },
+    ],
   },
   {
-    details: [
-      {
-        group: [{ level: 'TD de Modalité renforcée - 1ère année', year: '2019-2020' }],
-        subject: 'Convergence Intégration Probabilités, Équation aux Dérivées Partielles',
-      },
+    year: '2023-2024',
+    university: 'Université Gustave Eiffel',
+    courses: [
+      { subject: 'Suites et fonctions', level: 'L1 Maths-Info' },
+      { subject: 'Méthodologie des mathématiques', level: 'L1 Maths-Info' },
     ],
+  },
+  {
+    year: '2022-2023',
+    university: 'Université Gustave Eiffel',
+    courses: [
+      { subject: 'Suites et fonctions', level: 'L1 Maths-Info' },
+      { subject: 'Méthodologie des mathématiques', level: 'L1 MIASHS' },
+    ],
+  },
+  {
+    year: '2019-2020',
     university: 'CentraleSupélec',
+    courses: [{ subject: 'Convergence Intégration Probabilités, Équation aux Dérivées Partielles', level: 'TD de Modalité renforcée - 1ère année' }],
   },
 ]
 ---
 
-<div class="teachings">
-  {teachings.map(({ details, university }) => (
-    <div class="university">
-      <h3>{university}</h3>
-      <div class="subjects">
-        {details.map(({ group, subject }) => (
-          <div>
-            <div class="subject">{subject}</div>
-            <ul>
-              {group.map(({ level, year }) => (
-                <li>
-                  <b>{year}</b> - <span class="level">{level}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+<div lang="fr">
+  {teachings.map(({ year, university, courses }) => (
+    <div class="term">
+      <h3>{year}</h3>
+      <ul>
+        {courses.map(({ subject, level }) => (
+          <li>
+            {subject}
+            <p class="meta">
+              {level} · {university}
+            </p>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   ))}
 </div>
 
 <style>
-  .teachings {
-    display: flex;
-    width: 100%;
-    flex-direction: column;
-    gap: 2rem;
+  .term {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 16px;
+    align-items: baseline;
   }
-  .university {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
+  .term + .term {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
   }
-  .subjects {
-    display: flex;
-    width: 100%;
-    flex-direction: column;
-    gap: 0.5rem;
-    margin-top: 1rem;
+  h3 {
+    font-size: 1rem;
+    color: var(--primary);
+    font-variant-numeric: lining-nums tabular-nums;
   }
-  .subject {
+  li {
     font-weight: 600;
   }
-  ul {
-    display: flex;
-    flex-direction: column;
-    margin-left: 1rem;
-    list-style: disc;
+  li + li {
+    margin-top: 8px;
   }
-  .level {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    color: var(--muted-foreground);
+  .meta {
+    font-weight: 400;
   }
-  @media (min-width: 768px) {
-    .teachings {
-      flex-direction: row;
+  @media (max-width: 740px) {
+    .term {
+      grid-template-columns: 1fr;
+      gap: 6px;
     }
   }
 </style>

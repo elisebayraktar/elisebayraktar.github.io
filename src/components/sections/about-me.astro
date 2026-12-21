@@ -1,19 +1,7 @@
----
-import Link from '@/components/ui/link.astro'
----
-
-<div class="about">
-  <div class="text">
+<div class="about columns">
+  <div class="identity">
     <h1>Elise Bayraktar</h1>
-    <p>I am currently a postdoctoral researcher at Sorbonne Université (LPSM), working with Charlotte Dion-Blanc.</p>
-    <p>
-      I previously did my PhD at Université Gustave Eiffel under the supervision of Emmanuelle Clément on the "High-frequency estimation of the stable
-      CIR model" [<Link href="https://theses.hal.science/tel-05517419">Hal</Link>], which I defended in July 2025. I was awarded the prize{' '}
-      <Link href="https://www.sfds.asso.fr/fr/prix_et_bourses/544-le_prix_marie_jeanne_laurent_duhamel/">Marie-Jeanne Laurent-Duhamel</Link> 2026.
-    </p>
-    <p class="contact">
-      Contact: <Link href="mailto:elise.bayraktar@sorbonne-universite.fr">elise.bayraktar@sorbonne-universite.fr</Link>
-    </p>
+    <p class="role">I am currently a postdoctoral researcher at Sorbonne Université (LPSM), working with Charlotte Dion-Blanc.</p>
   </div>
   <img
     alt="Portrait of Elise Bayraktar, postdoctoral researcher in probability and statistics at Sorbonne Université"
@@ -23,47 +11,125 @@ import Link from '@/components/ui/link.astro'
     src="/images/profile-picture.webp"
     width="800"
   />
+  <div class="intro">
+    <p>
+      I previously did my PhD at Université Gustave Eiffel under the supervision of Emmanuelle Clément on the "High-frequency estimation of the stable
+      CIR model" [<a href="https://theses.hal.science/tel-05517419">Hal</a>], which I defended in July 2025. I was awarded the prize{' '}
+      <a href="https://www.sfds.asso.fr/fr/prix_et_bourses/544-le_prix_marie_jeanne_laurent_duhamel/">Marie-Jeanne Laurent-Duhamel</a> 2026.
+    </p>
+    <p class="contact">
+      <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true">
+        <rect x="2" y="5" width="20" height="14" rx="2" />
+        <path d="m3 6 9 7 9-7" />
+      </svg>
+      Contact: <a href="mailto:elise.bayraktar@sorbonne-universite.fr">elise.bayraktar@sorbonne-universite.fr</a>
+    </p>
+  </div>
 </div>
 
 <style>
   .about {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    padding: clamp(28px, 3.5vw, 44px) 0 8px;
   }
-  .text {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+  h1 {
+    font-size: clamp(2.5rem, 4.6vw, 3.5rem);
+    line-height: 1.05;
+    margin-bottom: 10px;
+  }
+  .role {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  .intro {
+    margin-top: 12px;
+    max-width: 60ch;
+    color: var(--text);
+    line-height: 1.65;
+    text-wrap: pretty;
   }
   .contact {
+    margin-top: 8px;
     overflow-wrap: anywhere;
   }
+  .contact svg {
+    color: var(--primary);
+    vertical-align: middle;
+    margin-right: 4px;
+  }
+  .contact a {
+    display: inline-block;
+    max-width: 100%;
+    padding-block: 8px;
+  }
   img {
-    margin-top: 1.25rem;
-    aspect-ratio: 1 / 1;
-    width: 75%;
-    border-radius: 9999px;
-    border: 2px solid var(--primary);
-    object-fit: cover;
+    align-self: start;
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 100%;
+    border-radius: 50%;
   }
-  @media (min-width: 768px) {
+
+  @media (max-width: 960px) {
     .about {
-      flex-direction: row;
-      justify-content: space-between;
-    }
-    .text {
-      gap: 2rem;
-    }
-  }
-  @media (min-width: 1024px) {
-    .text {
-      width: 75%;
-      padding-right: 2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) min(23%, 144px);
+      align-items: center;
+      column-gap: 24px;
     }
     img {
-      margin-top: 0;
-      width: 25%;
+      grid-column: 2;
+      grid-row: 1;
+      align-self: center;
+    }
+    .intro {
+      grid-column: 1 / -1;
+    }
+    .role {
+      font-size: 1.0625rem;
+    }
+  }
+  @media (max-width: 740px) {
+    .about {
+      column-gap: 14px;
+      padding-block: 22px 4px;
+    }
+    h1 {
+      font-size: min(10vw, 2.75rem);
+      margin-bottom: 8px;
+    }
+    .role {
+      font-size: 1rem;
+    }
+    .intro {
+      line-height: 1.55;
+    }
+    .contact {
+      font-size: 0.9375rem;
+    }
+  }
+  @media (max-width: 560px) {
+    .identity {
+      display: contents;
+    }
+    h1 {
+      margin-bottom: 0;
+    }
+    .role {
+      grid-column: 1 / -1;
+      margin-top: 10px;
+    }
+    .intro {
+      margin-top: 10px;
+    }
+    .contact svg {
+      display: none;
+    }
+  }
+  @media (max-width: 350px) {
+    .contact {
+      font-size: 0.875rem;
     }
   }
 </style>

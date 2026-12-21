@@ -1,6 +1,4 @@
 ---
-import Link from '@/components/ui/link.astro'
-
 const elise = 'E. Bayraktar'
 
 const publications = [
@@ -40,14 +38,64 @@ const publications = [
 <ul>
   {publications.map(({ authors, halId, label, yearAndJournal }) => (
     <li>
-      <Link href={`https://hal.science/${halId}`}>{label}.</Link> {yearAndJournal}. {authors.join(' and ')}.
+      <h3>
+        <a href={`https://hal.science/${halId}`}>
+          {label}. <span>HAL ↗</span>
+        </a>
+      </h3>
+      <p class="meta">
+        {yearAndJournal}. {authors.join(' and ')}.
+      </p>
     </li>
   ))}
 </ul>
 
 <style>
-  ul {
-    margin-left: 1rem;
-    list-style: disc;
+  li {
+    padding-block: 12px;
+  }
+  li:first-child {
+    padding-top: 4px;
+  }
+  li:last-child {
+    padding-bottom: 0;
+  }
+  li + li {
+    border-top: 1px solid var(--line);
+  }
+  h3 {
+    text-wrap: pretty;
+  }
+  a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    color: inherit;
+    text-decoration: none;
+  }
+  a:hover,
+  a:focus-visible {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+  span {
+    flex: none;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    color: var(--primary);
+  }
+  .meta {
+    margin-top: 3px;
+    max-width: 80ch;
+    padding-right: 50px;
+  }
+  @media (max-width: 740px) {
+    a {
+      display: inline;
+    }
+    .meta {
+      padding-right: 0;
+    }
   }
 </style>

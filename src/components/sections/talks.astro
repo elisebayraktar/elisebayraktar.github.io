@@ -1,108 +1,179 @@
 ---
-import Link from '@/components/ui/link.astro'
-
 const talks = [
   {
-    dateAndPlace: 'Université Paris Nanterre (September 24 2026)',
-    label: "Séminaire MODAL'X",
-    link: 'https://modalx.parisnanterre.fr/seminaires',
+    year: 2026,
+    events: [
+      { date: 'September 24', place: 'Université Paris Nanterre', label: "Séminaire MODAL'X", link: 'https://modalx.parisnanterre.fr/seminaires' },
+      {
+        date: 'August 18',
+        place: 'KIT Royal Tropical Institute Amsterdam',
+        label: 'Conference on Uncertainty in Artificial Intelligence (UAI - Poster)',
+        link: 'https://www.auai.org/uai2026/',
+      },
+      { date: 'June 1 and 4', place: 'Université Clermont Auvergne', label: 'Journées de Statistiques', link: 'https://jds2026.sciencesconf.org/' },
+      {
+        date: 'April 9',
+        place: "Université d'Evry Val d'Essonne",
+        label: 'Séminaire de probabilités et mathématiques financières du LaMME',
+        link: 'http://www.math-evry.cnrs.fr/evenements/seminaireproba-math-fi',
+      },
+      {
+        date: 'March 23',
+        place: "Centre Inria de l'Université de Lorraine",
+        label: "Séminaire de l'équipe Inria PASTA",
+        link: 'https://team.inria.fr/pasta/fr/francais-efficient-estimation-of-jump-parameters-for-stochastic-differential-equations-driven-by-levy-processes-elise-bayraktar-sorbonne-universite/',
+      },
+      {
+        date: 'February 6',
+        place: 'Université Paris 1',
+        label: 'Séminaire du SAMM',
+        link: 'https://samm.pantheonsorbonne.fr/seminaire-conference/seminaire-du-samm',
+      },
+    ],
   },
   {
-    dateAndPlace: 'KIT Royal Tropical Institute Amsterdam (August 18 2026)',
-    label: 'Conference on Uncertainty in Artificial Intelligence (UAI - Poster)',
-    link: 'https://www.auai.org/uai2026/',
+    year: 2025,
+    events: [
+      { date: 'June 5', place: 'Le Mans Université', label: 'Dynstoch 2025', link: 'https://dynstoch2025.mathnum.inrae.fr/' },
+      {
+        date: 'May 13',
+        place: 'Ecole des Ponts',
+        label: 'Groupe de Travail Méthodes Stochastiques et Finance du CERMICS',
+        link: 'https://cermics.enpc.fr/~alfonsi/GTMSF.html',
+      },
+    ],
   },
   {
-    dateAndPlace: 'Université Clermont Auvergne (June 1 and 4 2026)',
-    label: 'Journées de Statistiques',
-    link: 'https://jds2026.sciencesconf.org/',
+    year: 2024,
+    events: [
+      {
+        date: 'December 15',
+        place: "King's College London",
+        label: 'CFE-CMStatistics 2024',
+        link: 'https://www.cmstatistics.org/CFECMStatistics2024/',
+      },
+      {
+        date: 'July 4',
+        place: 'Université Gustave Eiffel',
+        label: 'Séminaire de probabilités et statistiques du LAMA',
+        link: 'https://lama-umr8050.fr/evenements/seminaire_de_probabilites_et_statistiques/estimation_of_a_alpha_stable_cox_ingersoll',
+      },
+      {
+        date: 'May 22',
+        place: 'IHP',
+        label: 'Journées des Jeunes Chercheur.e.s du LAMA',
+        link: 'https://indico.math.cnrs.fr/event/11743/contributions/11232/',
+      },
+      {
+        date: 'April 5',
+        place: 'ISFA',
+        label: 'Séminaire du laboratoire SAF ',
+        link: 'https://isfa.univ-lyon1.fr/recherche/actualites-du-laboratoire/seminaire-labo-elise-bayraktar-equipe-probabilites-et-statistiques-lama-universite-gustave-eiffel',
+      },
+    ],
   },
   {
-    dateAndPlace: "Université d'Evry Val d'Essonne (April 9 2026)",
-    label: 'Séminaire de probabilités et mathématiques financières du LaMME',
-    link: 'http://www.math-evry.cnrs.fr/evenements/seminaireproba-math-fi',
+    year: 2023,
+    events: [
+      { date: 'October 2', place: 'Oléron', label: 'Colloque des Jeunes Probabilistes et Statisticiens', link: 'https://jps-2023.sciencesconf.org/' },
+      { date: 'September 25', place: 'CentraleSupélec', label: 'CJC-MA 2023', link: 'https://cjcma2023.sciencesconf.org/' },
+      { date: 'August 25', place: 'Waseda University', label: 'ICIAM 2023', link: 'https://iciam2023.org/registered_data?id=00672' },
+      { date: 'March 27', place: 'Imperial College London', label: 'Dynstoch 2023', link: 'https://sites.google.com/view/dynstoch23/home' },
+      {
+        date: 'March 6',
+        place: 'Ecole des Ponts',
+        label: 'Groupe de Travail Méthodes Stochastiques et Finance du CERMICS',
+        link: 'http://cermics.enpc.fr/~alfonsi/GTMSF2223.html',
+      },
+    ],
   },
-  {
-    dateAndPlace: "Centre Inria de l'Université de Lorraine (March 23 2026)",
-    label: "Séminaire de l'équipe Inria PASTA",
-    link: 'https://team.inria.fr/pasta/fr/francais-efficient-estimation-of-jump-parameters-for-stochastic-differential-equations-driven-by-levy-processes-elise-bayraktar-sorbonne-universite/',
-  },
-  {
-    dateAndPlace: 'Université Paris 1 (February 6 2026)',
-    label: 'Séminaire du SAMM',
-    link: 'https://samm.pantheonsorbonne.fr/seminaire-conference/seminaire-du-samm',
-  },
-  {
-    dateAndPlace: 'Le Mans Université (June 5 2025)',
-    label: 'Dynstoch 2025',
-    link: 'https://dynstoch2025.mathnum.inrae.fr/',
-  },
-  {
-    dateAndPlace: 'Ecole des Ponts (May 13 2025)',
-    label: 'Groupe de Travail Méthodes Stochastiques et Finance du CERMICS',
-    link: 'https://cermics.enpc.fr/~alfonsi/GTMSF.html',
-  },
-  {
-    dateAndPlace: "King's College London (December 15 2024)",
-    label: 'CFE-CMStatistics 2024',
-    link: 'https://www.cmstatistics.org/CFECMStatistics2024/',
-  },
-  {
-    dateAndPlace: 'Université Gustave Eiffel (July 4 2024)',
-    label: 'Séminaire de probabilités et statistiques du LAMA',
-    link: 'https://lama-umr8050.fr/evenements/seminaire_de_probabilites_et_statistiques/estimation_of_a_alpha_stable_cox_ingersoll',
-  },
-  {
-    dateAndPlace: 'IHP (May 22 2024)',
-    label: 'Journées des Jeunes Chercheur.e.s du LAMA',
-    link: 'https://indico.math.cnrs.fr/event/11743/contributions/11232/',
-  },
-  {
-    dateAndPlace: 'ISFA (April 5 2024)',
-    label: 'Séminaire du laboratoire SAF ',
-    link: 'https://isfa.univ-lyon1.fr/recherche/actualites-du-laboratoire/seminaire-labo-elise-bayraktar-equipe-probabilites-et-statistiques-lama-universite-gustave-eiffel',
-  },
-  {
-    dateAndPlace: 'Oléron (October 2 2023)',
-    label: 'Colloque des Jeunes Probabilistes et Statisticiens',
-    link: 'https://jps-2023.sciencesconf.org/',
-  },
-  {
-    dateAndPlace: 'CentraleSupélec (September 25 2023)',
-    label: 'CJC-MA 2023',
-    link: 'https://cjcma2023.sciencesconf.org/',
-  },
-  {
-    dateAndPlace: 'Waseda University (August 25 2023)',
-    label: 'ICIAM 2023',
-    link: 'https://iciam2023.org/registered_data?id=00672',
-  },
-  {
-    dateAndPlace: 'Imperial College London (March 27 2023)',
-    label: 'Dynstoch 2023',
-    link: 'https://sites.google.com/view/dynstoch23/home',
-  },
-  {
-    dateAndPlace: 'Ecole des Ponts (March 6 2023)',
-    label: 'Groupe de Travail Méthodes Stochastiques et Finance du CERMICS',
-    link: 'http://cermics.enpc.fr/~alfonsi/GTMSF2223.html',
-  },
-]
+].sort((a, b) => b.year - a.year)
 ---
 
-<ul>
-  {talks.map((talk) => (
-    <li>
-      <Link href={talk.link}>{talk.label}</Link> - {talk.dateAndPlace}
-    </li>
+<div>
+  {talks.map(({ year, events }, index) => (
+    <details open={index === 0}>
+      <summary>{year}</summary>
+      <ul>
+        {events.map(({ date, place, label, link }) => (
+          <li>
+            <span class="meta">{date}</span>
+            <div>
+              <a href={link}>{label}</a>
+              <p class="meta">{place}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </details>
   ))}
-</ul>
+</div>
 
 <style>
-  ul {
+  details + details {
+    border-top: 1px solid var(--line);
+  }
+  summary {
     display: flex;
-    flex-direction: column;
-    margin-left: 1rem;
-    list-style: disc;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    min-height: 44px;
+    list-style: none;
+    color: var(--primary);
+    font-size: 1.125rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    font:
+      20px Arial,
+      sans-serif;
+  }
+  details[open] summary::after {
+    content: '−';
+  }
+  details:first-child summary {
+    padding-top: 5px;
+  }
+  details:not(:last-child) ul {
+    padding-bottom: 6px;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    align-items: baseline;
+    gap: 8px;
+    padding-block: 3px;
+  }
+  li:first-child {
+    padding-top: 0;
+  }
+  li:last-child {
+    padding-bottom: 0;
+  }
+  a {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--foreground);
+  }
+  a:hover,
+  a:focus-visible {
+    color: var(--primary);
+  }
+  @media (max-width: 740px) {
+    li {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding-block: 4px;
+    }
+    a {
+      font-size: 1rem;
+    }
   }
 </style>
